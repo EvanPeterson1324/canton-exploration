@@ -1,0 +1,14 @@
+module Exercise where
+
+-- ============================================================================
+-- EXERCISE: __APP_NAME__
+-- Task and hints: see README.md in this folder.
+--
+-- Replace every `error "TODO..."` with a real implementation.
+-- The package compiles as-is, and the tests in Tests.daml fail until you're done.
+-- Check your work with:  make check EX=__APP_NAME__
+-- ============================================================================
+
+-- Placeholder: /exercise replaces this with a task for the doc page you're on.
+double : Int -> Int
+double _ = error "TODO: return twice the input"

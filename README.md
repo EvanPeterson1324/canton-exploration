@@ -1,18 +1,70 @@
 # canton-exploration
 
-A playground for learning Daml and Canton. It is a collection of small, independent
-apps, not one product. Each app lives in `apps/<name>/` as its own Daml package.
+My playground for learning Daml and Canton from the [Canton docs](https://docs.canton.network).
+It is a collection of small apps and exercises, not one product, plus a system for tracking
+and reinforcing what I learn.
 
-## Setup
+## ▶️ Start here (every session)
+
+```bash
+cd ~/workstation/node-projects/canton-exploration
+make where          # where am I? current page, next action, quiz cards due, last session
+claude              # then type: /study
+```
+
+| When | Command (in Claude) | What it does |
+|------|---------------------|--------------|
+| Start of session | `/study` | Briefs you on where you left off and what to do next, and offers a warm-up quiz |
+| While reading a page | `/exercise` | Creates a practice exercise for that page (failing tests to make pass) |
+| Finished an exercise | `/exercise check <name>` | Runs your tests, then reviews your Daml |
+| A few times a week | `/quiz` | Spaced-repetition review of cards from past sessions |
+| End of a module | `/explain-review m1` | You explain the module in your own words, and Claude finds gaps |
+| End of session | `/wrap-up` | Logs the session, updates progress, writes new quiz cards |
+
+Claude acts as a **tutor**: it gives hints and asks questions instead of handing over answers.
+Say **"just show me"** to switch it to pair-programming mode for the rest of the session.
+
+**Where I am right now:** see the top of [learning/PROGRESS.md](learning/PROGRESS.md) (or run `make where`).
+
+## 📚 Docs map
+
+| | |
+|---|---|
+| Full curriculum, checked off as I go | [learning/PROGRESS.md](learning/PROGRESS.md) |
+| M1 Understanding Canton | https://docs.canton.network/appdev/modules/m1-understanding-canton.md |
+| M2 Canton for blockchain devs *(optional)* | https://docs.canton.network/appdev/modules/m2-canton-for-ethereum-devs.md |
+| M3 Daml smart contracts | https://docs.canton.network/appdev/modules/m3-dev-environment.md |
+| M4 Full-stack apps | https://docs.canton.network/appdev/modules/m4-building-apps-intro.md |
+| M5 Testing & deployment | https://docs.canton.network/appdev/modules/m5-testing-strategies.md |
+| M6 Smart contract upgrades | https://docs.canton.network/appdev/modules/m6-overview.md |
+| M7 Production best practices | https://docs.canton.network/appdev/modules/m7-security.md |
+| QuickStart (LocalNet demo app) | https://docs.canton.network/appdev/quickstart/index.md |
+| Daml language reference | https://docs.canton.network/appdev/reference/daml-language-reference.md |
+| Troubleshooting cheat sheet | https://docs.canton.network/appdev/troubleshooting.md |
+| Official glossary | https://docs.canton.network/overview/understand/glossary.md |
+| dpm CLI | https://docs.canton.network/sdks-tools/cli-tools/dpm.md |
+| Docs index (for search) | https://docs.canton.network/llms.txt · search: `https://docs.canton.network/.well-known/search?q=...` |
+
+## 🗂 My learning files
+
+| File | Purpose |
+|------|---------|
+| [learning/PROGRESS.md](learning/PROGRESS.md) | "You are here" block, plus the M1–M7 checklist with doc links |
+| [learning/JOURNAL.md](learning/JOURNAL.md) | One short entry per session: did, learned, stuck on, next |
+| [learning/cards.md](learning/cards.md) | Spaced-repetition quiz cards (Leitner boxes 1–5: 1, 3, 7, 14, 30 days) |
+| [learning/GLOSSARY.md](learning/GLOSSARY.md) | Terms in my own words, linked to code that shows them |
+| [learning/explain/](learning/explain/) | Explain-it-back write-ups per module, with Claude's review |
+| [learning/CAPSTONES.md](learning/CAPSTONES.md) | Open-ended projects that unlock at milestones |
+
+## Setup (one time, already done on this machine)
 
 Requirements: **dpm** (the Daml package manager) and **JDK 17+**.
 
 ```bash
-# JDK 17 (Eclipse Temurin)
 brew install --cask temurin@17
-
-# dpm, then put it on your PATH (add the export to ~/.zshrc)
 curl https://get.digitalasset.com/install/install.sh | sh
+# in ~/.zshrc:
+export JAVA_HOME="$(/usr/libexec/java_home -v 17)"
 export PATH="$HOME/.dpm/bin:$PATH"
 
 make doctor   # verify
@@ -20,36 +72,42 @@ make doctor   # verify
 
 Optional: VS Code (`make studio` opens it with the Daml extension), and Docker for LocalNet.
 
-## Daily workflow
+## Commands
 
 ```bash
+make where                                                   # progress snapshot
 make new NAME=token-basics                                   # blank app from templates/blank
 make new NAME=intro-choices TEMPLATE=daml-intro-choices      # app from a docs example (dpm template)
+make exercise NAME=m3-choices-transfer                       # blank exercise (usually via /exercise)
 
-make test APP=token-basics    # run that app's Daml Script tests
+make test APP=token-basics    # run one app's Daml Script tests
+make check EX=m3-choices-transfer   # run one exercise's tests
 make build APP=token-basics   # build its DAR into apps/token-basics/.daml/dist/
-make test                     # test every app
-make build                    # dpm build --all
-make list                     # list apps
+make test                     # test every app (exercises excluded)
+make build                    # dpm build --all (apps + exercises)
+make list                     # list apps and exercises
 make help                     # all targets
 ```
 
 ## Layout
 
 ```
-apps/<name>/            one Daml package per idea
+apps/<name>/            one Daml package per idea or capstone
   daml.yaml             package config (name, sdk-version, dependencies)
   daml/                 .daml source and Daml Script tests
   NOTES.md              what I learned: goal, concepts, gotchas
-templates/blank/        what `make new` copies
-scripts/                new-app, doctor, for-each-app helpers
-multi-package.yaml      lists every app, so `dpm build --all` and the IDE see them all
+exercises/<name>/       practice: stubbed Daml + failing tests + hints
+learning/               progress, journal, quiz cards, glossary, explain-backs, capstones
+templates/              what `make new` / `make exercise` copy
+scripts/                new-app, new-exercise, status, doctor, for-each-app
+.claude/skills/         /study, /wrap-up, /quiz, /exercise, /explain-review
+multi-package.yaml      lists every package, so `dpm build --all` and the IDE see them all
 ```
 
 ## Conventions
 
-- App names are lowercase kebab-case. Name them after the idea, such as `token-transfer` or
-  `propose-accept`. When you follow a docs module, you can use its name instead, such as `m3-contract-templates`.
+- Package names (apps and exercises) are lowercase kebab-case, and **every dash-separated part must
+  start with a letter**. That's a Daml rule. `m3-choices` and `capstone1-iou` are valid; `m3-05-choices` isn't.
 - Write tests as top-level `Script ()` values. `dpm test` runs them on the in-memory IDE ledger.
 - Blank apps keep tests in the same package as the templates. Because of that, they depend on
   `daml-script`, and the `-Wno-template-interface-depends-on-daml-script` build option hides
@@ -58,8 +116,10 @@ multi-package.yaml      lists every app, so `dpm build --all` and the IDE see th
   packages: a `contracts` package and a `tests` package that depends on `contracts`.
 - Record what you learn in the app's `NOTES.md`.
 - When one app builds on another, add the other app's DAR to `dependencies` in `daml.yaml`,
-  for example `../other-app/.daml/dist/other-app-0.0.1.dar`. `dpm build --all` builds them in order.
-- Deleting an app: remove `apps/<name>` and its line in `multi-package.yaml`.
+  for example `../other-app/.daml/dist/other-app-0.0.1.dar`.
+- Deleting an app or exercise: remove its folder and its line in `multi-package.yaml`.
+- Git: use conventional commits, with the app as the scope where it fits (`feat(capstone1-iou): ...`,
+  `docs(learning): ...`). Work on feature branches.
 
 ## Running against a ledger
 
@@ -67,9 +127,4 @@ multi-package.yaml      lists every app, so `dpm build --all` and the IDE see th
 - For multi-validator flows with wallets and Canton Coin, use LocalNet from
   [cn-quickstart](https://github.com/digital-asset/cn-quickstart). See the
   [LocalNet docs](https://docs.canton.network/sdks-tools/development-tools/localnet.md).
-
-## References
-
-- Docs: https://docs.canton.network (index: https://docs.canton.network/llms.txt)
-- Dev setup module: https://docs.canton.network/appdev/modules/m3-contract-templates.md
-- dpm CLI: https://docs.canton.network/sdks-tools/cli-tools/dpm.md
+- `.env.example` has the LocalNet ports. Copy it to `.env`, which git ignores.

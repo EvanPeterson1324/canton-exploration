@@ -1,0 +1,11 @@
+__SDK_LINE__name: __APP_NAME__
+source: daml
+version: 0.0.1
+dependencies:
+  - daml-prim
+  - daml-stdlib
+  - daml-script
+build-options:
+  # Tests live next to the templates here for simplicity. Before deploying to a real ledger,
+  # move tests into a separate package and drop daml-script from dependencies (see README).
+  - -Wno-template-interface-depends-on-daml-script

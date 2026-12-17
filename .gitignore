@@ -1,0 +1,75 @@
+# ---- Daml / dpm ----
+.daml/
+*.dar
+!deps/**/*.dar
+generated-*/
+codegen/
+*.dalf
+
+# ---- Node / frontend (for apps that add a UI or TS codegen) ----
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/*
+!.yarn/releases
+.next/
+.nuxt/
+.vite/
+.turbo/
+.parcel-cache/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---- Java / JVM (for apps that add Java bindings) ----
+target/
+.gradle/
+out/
+*.class
+hs_err_pid*
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ---- Environment & secrets ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+secrets/
+
+# ---- Canton / LocalNet runtime data ----
+*.log
+log/
+logs/
+canton.log*
+*.db
+*.mv.db
+*.trace.db
+
+# ---- AI tooling (local, per-user) ----
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+
+# ---- Editors / OS ----
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.iml
+*.swp
+*~
+.DS_Store
+Thumbs.db

@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(make help)",
+      "Bash(make doctor)",
+      "Bash(make list)",
+      "Bash(make build:*)",
+      "Bash(make test:*)",
+      "Bash(make clean:*)",
+      "Bash(dpm build:*)",
+      "Bash(dpm test:*)",
+      "Bash(dpm clean:*)",
+      "Bash(dpm version:*)",
+      "Bash(dpm --help)",
+      "Bash(scripts/doctor.sh)",
+      "WebFetch(domain:docs.canton.network)"
+    ]
+  }
+}

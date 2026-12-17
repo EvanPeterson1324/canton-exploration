@@ -1,0 +1,4 @@
+# Every Daml package (app) in this repo. `dpm build --all` builds these in dependency order.
+# Managed by scripts/new-app.sh — add/remove entries by hand if you delete an app.
+packages:
+  - ./apps/hello-asset

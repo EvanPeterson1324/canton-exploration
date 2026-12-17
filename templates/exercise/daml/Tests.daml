@@ -1,0 +1,11 @@
+module Tests where
+
+import Daml.Script
+import Exercise
+
+-- Don't edit these tests. Make them pass by changing Exercise.daml.
+
+test_double : Script ()
+test_double = script do
+  assert (double 2 == 4)
+  assert (double 0 == 0)

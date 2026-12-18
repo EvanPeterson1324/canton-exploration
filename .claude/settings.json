@@ -19,5 +19,6 @@
       "Bash(scripts/doctor.sh)",
       "WebFetch(domain:docs.canton.network)"
     ]
-  }
+  },
+  "promptSuggestionEnabled": false
 }

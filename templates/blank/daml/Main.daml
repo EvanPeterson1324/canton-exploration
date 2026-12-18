@@ -18,6 +18,7 @@ template Asset
       do create this with name = newName
 
 -- Daml Script test. Every top-level `Script ()` value is run by `dpm test`.
+-- Runs in an "in-memory IDE ledger", skips Canton checks like validators, super validators.
 test_rename : Script ()
 test_rename = script do
   alice <- allocateParty "Alice"

@@ -4,9 +4,9 @@
 **Module:** M1 · Understanding Canton
 **Page:** Understanding Canton: https://docs.canton.network/appdev/modules/m1-understanding-canton.md
 **Working in:** (nothing yet; M1 is reading only)
-**Next action:** Read the M1 overview page, then "Mental Models".
-**Last session:** 2026-12-17 (repo + toolchain setup)
-**Last quiz:** never
+**Next action:** `/quiz` (6 tooling cards due), then a two-package dependency example to reinforce build order, then read the M1 overview page.
+**Last session:** 2026-12-18 (tooling review quiz)
+**Last quiz:** 2026-12-18 (warm-up, 0/3 full; tooling cards back to box 1)
 <!-- you-are-here:end -->
 
 How to use this file:

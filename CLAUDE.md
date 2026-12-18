@@ -62,4 +62,6 @@ make sandbox                                    # dpm sandbox (local Canton)
 
 ## Git
 - Use conventional commits: `feat(<app>): ...` for apps, `docs(learning): ...` for progress and journal updates.
-- Work on feature branches and open PRs. Squash the commits when merging.
+- Commit on a feature branch, never directly on `main`. No PRs: Claude merges the branch into `main` itself
+  (squashed into one commit if there are several, otherwise a fast-forward), pushes `main`, and deletes the branch
+  locally and on origin. This overrides the global "open a PR" rule for this repo.

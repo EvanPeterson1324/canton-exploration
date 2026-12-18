@@ -28,4 +28,4 @@ disable-model-invocation: true
    - New cards start at `box: 1` with `due:` set to tomorrow.
    - Show the user the questions, and adjust them if they ask.
 6. **Glossary.** Propose up to 3 new terms for `learning/GLOSSARY.md`. Ask the user to phrase the definitions themselves, or offer a draft for them to edit.
-7. **Commit.** Suggest a conventional commit message, for example `docs(learning): wrap up m3 choices session`. Offer to commit. Remind the user to work on a feature branch, never directly on `main`.
+7. **Commit.** Suggest a conventional commit message, for example `docs(learning): wrap up m3 choices session`. Offer to commit. If the user agrees, commit on a feature branch (never directly on `main`), merge it into `main`, push `main`, and delete the branch. Don't open a PR (see the Git section of `CLAUDE.md`).

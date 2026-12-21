@@ -2,6 +2,15 @@
 
 Newest entry first. `/wrap-up` adds an entry at the end of each session. Keep entries short.
 
+## 2026-12-21: Validators Q&A and two-package dependency example
+- **Did:** Quiz card 1 of 6, then a long Q&A on validators, and steps 1–4 of a two-package dependency example (`apps/dep-base`, `apps/dep-user`).
+- **Learned:**
+  - "I have a better understanding of the build process, got my clarity on validators and started my first work in 'code' even though it was tooling."
+  - `--all` reads every listed `daml.yaml` first, then builds in `data-dependencies` order. One broken `daml.yaml` means nothing builds.
+  - A validator hosts parties and stores their contracts. It only sees and checks transactions involving those parties. The contract's signatories and observers decide visibility, not the validator. The synchronizer only orders and delivers messages.
+- **Stuck on / questions:** "Still fuzzy on some of the specifics of the Canton network itself." M1 should cover this.
+- **Next:** Read the M1 pages (Understanding Canton → Mental Models → Development Stack), do an M1 exercise on them, then quizzes.
+
 ## 2026-12-18: Tooling review quiz
 - **Did:** Warm-up quiz on 3 tooling cards plus one scenario. Turned off prompt suggestions for this repo (they spoiled the answers). Added an IDE-ledger note to `templates/blank/daml/Main.daml`.
 - **Learned:**

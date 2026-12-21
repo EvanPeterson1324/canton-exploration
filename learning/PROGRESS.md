@@ -4,7 +4,7 @@
 **Module:** M1 · Understanding Canton
 **Page:** Understanding Canton: https://docs.canton.network/appdev/modules/m1-understanding-canton.md
 **Working in:** (nothing; M1 is reading only. Dependency example done through step 4, step 5 left for M3)
-**Next action:** `/quiz` (5 tooling cards due), then read the M1 overview page, then "Mental Models".
+**Next action:** Start M1. Read [Understanding Canton](https://docs.canton.network/appdev/modules/m1-understanding-canton.md), then [Mental Models](https://docs.canton.network/appdev/modules/m1-mental-models.md), then [The Canton Development Stack](https://docs.canton.network/appdev/modules/m1-development-stack.md). Then do an M1 exercise on the reading, then `/quiz` (9 cards due).
 **Last session:** 2026-12-21 (validator Q&A, two-package dependency example steps 1–4)
 **Last quiz:** 2026-12-21 (1 card, partial; 5 tooling cards still due)
 <!-- you-are-here:end -->

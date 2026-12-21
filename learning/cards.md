@@ -60,3 +60,31 @@ A: A template is one contract type defined in a `.daml` module. A package is the
 module: tooling
 box: 1
 due: 2026-12-19
+
+### m1-validator-confirm
+Q: Bob submits a transaction from his validator that archives a contract where Alice is a signatory. Does Alice's validator see it? What about Charlie's validator, which hosts only Charlie, who isn't involved?
+A: Alice's validator receives the views Alice is part of and validates them (re-runs the logic, checks authorization and that the inputs are still active). Charlie's validator never sees the transaction at all.
+module: m1
+box: 1
+due: 2026-12-22
+
+### m1-visibility-who-decides
+Q: Who decides which parties can see a contract: the validator that hosts them, or something else?
+A: The Daml contract does, through its signatories and observers. The validator only stores and serves what its hosted parties are entitled to see.
+module: m1
+box: 1
+due: 2026-12-22
+
+### m1-synchronizer-role
+Q: What does the synchronizer do in a transaction, and what can't it do?
+A: It orders and delivers messages between validators, like a post office. It can't read the contents, it stores no contract data, and it doesn't validate business logic.
+module: m1
+box: 1
+due: 2026-12-22
+
+### tooling-unchanged-skip
+Q: You run `dpm build --all` and a package you depend on isn't mentioned in the "Building" lines. Why, and how do you force it to rebuild?
+A: Its DAR is already up to date, so dpm skips it ("is unchanged"). Delete that package's `.daml/` folder to force a rebuild.
+module: tooling
+box: 1
+due: 2026-12-22

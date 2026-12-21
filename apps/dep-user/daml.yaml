@@ -6,6 +6,8 @@ dependencies:
   - daml-prim
   - daml-stdlib
   - daml-script
+data-dependencies:
+  - ../dep-base/.daml/dist/dep-base-0.0.1.dar
 build-options:
   # Tests live next to the templates here for simplicity. Before deploying to a real ledger,
   # move tests into a separate package and drop daml-script from dependencies (see README).

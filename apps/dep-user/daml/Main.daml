@@ -1,0 +1,28 @@
+module Main where
+
+import Daml.Script
+
+-- A minimal contract: one owner who must sign its creation and archival.
+template Asset
+  with
+    owner : Party
+    name  : Text
+  where
+    signatory owner
+
+    -- A consuming choice: archives this contract and creates a new one.
+    choice Rename : ContractId Asset
+      with
+        newName : Text
+      controller owner
+      do create this with name = newName
+
+-- Daml Script test. Every top-level `Script ()` value is run by `dpm test`.
+-- Runs in an "in-memory IDE ledger", skips Canton checks like validators, super validators.
+test_rename : Script ()
+test_rename = script do
+  alice <- allocateParty "Alice"
+  cid   <- submit alice do createCmd Asset with owner = alice, name = "first"
+  cid'  <- submit alice do exerciseCmd cid Rename with newName = "second"
+  Some asset <- queryContractId alice cid'
+  assert (asset.name == "second")

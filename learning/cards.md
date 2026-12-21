@@ -24,7 +24,7 @@ Q: What does `dpm test` run, and where does it run it?
 A: Every top-level `Script ()` value in the package. They run on the in-memory IDE ledger, not on a live Canton node.
 module: tooling
 box: 1
-due: 2026-12-19
+due: 2026-12-22
 
 ### tooling-dar
 Q: What does `dpm build` produce, and where does it put it?

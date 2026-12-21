@@ -3,10 +3,10 @@
 <!-- you-are-here:start -->
 **Module:** M1 · Understanding Canton
 **Page:** Understanding Canton: https://docs.canton.network/appdev/modules/m1-understanding-canton.md
-**Working in:** (nothing yet; M1 is reading only)
-**Next action:** `/quiz` (6 tooling cards due), then a two-package dependency example to reinforce build order, then read the M1 overview page.
-**Last session:** 2026-12-18 (tooling review quiz)
-**Last quiz:** 2026-12-18 (warm-up, 0/3 full; tooling cards back to box 1)
+**Working in:** apps/dep-user + apps/dep-base (two-package dependency example, step 2 of 5)
+**Next action:** Add dep-base's DAR to `data-dependencies:` in apps/dep-user/daml.yaml (path to where the DAR *will* be), predict which package `dpm build --all` builds first, then run it. Steps are in apps/dep-user/NOTES.md.
+**Last session:** 2026-12-21 (quiz card 1 of 6, validator Q&A, started dependency example)
+**Last quiz:** 2026-12-21 (1 card, partial; 5 tooling cards still due)
 <!-- you-are-here:end -->
 
 How to use this file:

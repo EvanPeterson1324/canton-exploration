@@ -4,8 +4,8 @@
 **Module:** M1 · Understanding Canton
 **Page:** Understanding Canton: https://docs.canton.network/appdev/modules/m1-understanding-canton.md
 **Working in:** (nothing; M1 is reading only. Dependency example done through step 4, step 5 left for M3)
-**Next action:** Start M1. Read [Understanding Canton](https://docs.canton.network/appdev/modules/m1-understanding-canton.md), then [Mental Models](https://docs.canton.network/appdev/modules/m1-mental-models.md), then [The Canton Development Stack](https://docs.canton.network/appdev/modules/m1-development-stack.md). Then do an M1 exercise on the reading, then `/quiz` (7 cards due).
-**Last session:** 2026-12-21 (validator Q&A, two-package dependency example steps 1–4)
+**Next action:** Resume here before any quiz. Revisit [authorization propagation](https://docs.canton.network/appdev/modules/m3-authorization.md) from the beginning using LoanProposal → Accept → Loan. Walk through how authorization differs from signatures and Party field assignments. Then ask the unanswered Bob question in the latest journal entry. Afterward return to M1 reading, Mental Models, The Canton Development Stack, the M1 exercise and /quiz.
+**Last session:** 2026-12-22 (paused during M1 discussion of visibility and Daml roles, before working through authorization propagation)
 **Last quiz:** 2026-12-22 (tooling warm-up, 2 correct, 1 partial, application correct, 7 cards still due)
 <!-- you-are-here:end -->
 

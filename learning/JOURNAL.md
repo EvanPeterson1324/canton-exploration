@@ -2,6 +2,13 @@
 
 Newest entry first. `/wrap-up` adds an entry at the end of each session. Keep entries short.
 
+## 2026-12-22: M1 visibility and Daml roles (pause)
+- **Did:** Three tooling cards and a stale DAR scenario. Compared party and validator visibility, then discussed signatories, observers, controllers and loan proposals.
+- **Learned:** Alice can see both loans she made, but Bob and Charlie each see only their own loan. Sharing a validator does not give parties access to each other's contracts. An unchecked requestedAmount in Accept can let the borrower change the terms of the resulting loan.
+- **Stuck on:** “I didn't really go through the propagating authorization part.” Does the new contract use earlier signatures implicitly when its lender and borrower fields are assigned?
+- **Next:** Start with the original example. Alice is the sole signatory of LoanProposal and Charlie controls Accept. The resulting Loan requires lender and borrower as signatories. Trace the ordinary case first.
+- **Unanswered question:** Charlie exercises Accept, but the code sets lender = Alice and borrower = Bob. Bob has not participated. Can the Loan be created? Why?
+
 ## 2026-12-21: Validators Q&A and two-package dependency example
 - **Did:** Quiz card 1 of 6, then a long Q&A on validators, and steps 1–4 of a two-package dependency example (`apps/dep-base`, `apps/dep-user`).
 - **Learned:**

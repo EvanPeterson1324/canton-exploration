@@ -31,21 +31,21 @@ Q: What does `dpm build` produce, and where does it put it?
 A: A `.dar` file (Daml Archive: the compiled package and its dependencies), in `.daml/dist/<name>-<version>.dar`.
 module: tooling
 box: 1
-due: 2026-12-19
+due: 2026-12-23
 
 ### tooling-multi-package
 Q: What is `multi-package.yaml` for?
 A: It lists every package directory in the repo, so `dpm build --all` builds them all in dependency order and the IDE sees them all.
 module: tooling
-box: 1
-due: 2026-12-19
+box: 2
+due: 2026-12-25
 
 ### tooling-multi-package-broken
 Q: A package listed in `multi-package.yaml` has a broken `daml.yaml`. What happens when you run `dpm build --all`? What if it isn't listed?
 A: If it's listed, the whole `--all` build fails, so even healthy packages like `hello-asset` don't build. If it isn't listed, dpm never looks at it: it's silently skipped and the rest build fine.
 module: tooling
-box: 1
-due: 2026-12-19
+box: 2
+due: 2026-12-25
 
 ### tooling-build-order
 Q: Package `b` lists `a`'s DAR in its `daml.yaml` dependencies, but `multi-package.yaml` lists `b` before `a`. Which does `dpm build --all` build first, and why?

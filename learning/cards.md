@@ -95,3 +95,24 @@ A: It used the old DAR at the path in `dep-user/daml.yaml`. The build could succ
 module: tooling
 box: 1
 due: 2026-12-25
+
+### m1-shared-host
+Q: Validator A hosts Maya and Leo. Validator B hosts Noor and Sam. Maya lends Leo $300. Only Maya and Leo are stakeholders, and there is no other disclosure. Which parties and which validators can read the loan amount?
+A: Maya and Leo can both read $300. Validator A sees the loan because it hosts them. Neither Noor nor Sam can see it, and Validator B receives no loan details.
+module: m1
+box: 1
+due: 2026-12-25
+
+### m1-separate-loans
+Q: Validator A hosts Alice and Bob. Validator B hosts Charlie and John. Alice lends Charlie $100, then lends Bob $200 in a separate transaction. Only the lender and borrower see each loan as parties. Which amounts can each party and each validator see? Could Charlie work out Alice’s total lending from his view alone?
+A: Alice sees both amounts, Bob sees only $200, Charlie sees only $100, and John sees neither. A sees both loans through Alice. B sees only the $100 loan through Charlie. Charlie cannot infer Alice’s total lending from his loan.
+module: m1
+box: 1
+due: 2026-12-25
+
+### m1-auditor-visibility
+Q: A hosts Priya, B hosts Omar, and C hosts auditor Jo and unrelated party Kai. Priya and Omar sign a trade contract naming Jo as an observer. Omar also has a separate inventory contract visible only to him. With no other disclosures, which parties and validators see the trade price? Who sees the inventory quantity?
+A: Priya, Omar and Jo see the trade price, so A, B and C all receive it. Kai gains no access by sharing C with Jo. Only Omar and his validator B see the inventory quantity. Observing the trade gives Jo no access to the separate inventory contract.
+module: m1
+box: 1
+due: 2026-12-25

@@ -88,3 +88,10 @@ A: Its DAR is already up to date, so dpm skips it ("is unchanged"). Delete that 
 module: tooling
 box: 1
 due: 2026-12-22
+
+### tooling-stale-dar
+Q: You remove `dep-base` from `multi-package.yaml`, edit its Daml source, and leave its old DAR on disk. After deleting only `dep-user/.daml`, you run `dpm build --all` and it succeeds. Which version of `dep-base` did `dep-user` compile against, and how would you make sure it picks up the edits?
+A: It used the old DAR at the path in `dep-user/daml.yaml`. The build could succeed because that file still existed and was compatible. Re-add `dep-base` to `multi-package.yaml` and run `dpm build --all` so DPM can rebuild it before `dep-user`. Alternatively, rebuild `dep-base` separately at the referenced path first.
+module: tooling
+box: 1
+due: 2026-12-25

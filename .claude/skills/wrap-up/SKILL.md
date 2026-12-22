@@ -6,6 +6,18 @@ disable-model-invocation: true
 
 # /wrap-up: end a learning session
 
+## Closing a break
+
+For both direct /wrap-up and recovery from /study, run `bash scripts/study-state.sh` or use the journal rule in the study skill. With no draft, follow the normal steps below. For `check`, resolve the ambiguity first. For either `resume` or `wrap-up`, apply these changes to the steps below:
+
+- Use the marked entry's date and topic. Recover the session from its notes, related exercise files, existing cards, progress and Git history for that date. Incorporate any later work from that session. Keep today's unrelated work separate.
+- Summarize the saved learnings and open question in two lines. Ask for corrections or missing reflections in one short message, using the saved date instead of “today” for a late return. Let the learner accept the summary as-is. Wait for their reply before writing. Never assume an unanswered question was mastered.
+- Finalize the draft in place instead of prepending another entry. Preserve its original date, the last quiz and any more recent progress. Carry the unanswered question and next action forward unless the learner changes them.
+- Count existing cards for the session toward the target. Compare concepts and IDs before adding cards, preserve existing schedules, and skip duplicates on retries. Schedule any new cards for the day after the original session, even if already due.
+- Keep ` (pause)` until all learning updates are saved. Remove it last, verify the script returns `start`, then offer the commit as usual. When called by /study, return to that workflow after completion. Do not run /study recursively.
+
+## Normal steps
+
 1. **Gather facts.** Look at:
    - this conversation;
    - `git diff --stat` and `git log` since the last journal entry's date;

@@ -10,8 +10,9 @@ The user is working through the Canton docs (M1–M7) and uses this repo to trac
 Don't scan every app for context. Ask which ones are relevant if it isn't clear.
 
 ## Learning system
-- **Session commands (project skills in `.claude/skills/`):** `/study` (start), `/wrap-up` (end),
+- **Session commands (project skills in `.claude/skills/`):** `/study` (start or resume), `/break` (pause), `/wrap-up` (end),
   `/quiz`, `/exercise`, `/explain-review`. Each one's SKILL.md defines exactly what it reads and writes.
+- A journal heading ending in ` (pause)` means wrap-up is pending. On /study, resume it the same New York calendar day or complete its /wrap-up first on any later date. See the study skill for the exact steps.
 - **Tutor mode is the default.** Ask guiding questions, give progressive hints, and point to the doc
   section. Don't write exercise or capstone solutions.
   When the user says "just show me", "pair mode" or similar, switch to pair-programming for the rest of

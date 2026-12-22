@@ -14,12 +14,15 @@ claude              # then type: /study
 
 | When | Command (in Claude) | What it does |
 |------|---------------------|--------------|
-| Start of session | `/study` | Briefs you on where you left off and what to do next, and offers a warm-up quiz |
+| Start or resume | `/study` | Resumes a break, handles a missed wrap-up or starts a fresh session |
+| Taking a break | `/break` | Saves your learning notes, open question and next step without ending the session |
 | While reading a page | `/exercise` | Creates a practice exercise for that page (failing tests to make pass) |
 | Finished an exercise | `/exercise check <name>` | Runs your tests, then reviews your Daml |
 | A few times a week | `/quiz` | Spaced-repetition review of cards from past sessions |
 | End of a module | `/explain-review m1` | You explain the module in your own words, and Claude finds gaps |
 | End of session | `/wrap-up` | Logs the session, updates progress, writes new quiz cards |
+
+Use `/break` when you plan to return later. Run `/study` the same day to continue where you stopped. Another break updates the same journal entry. If you return on a later date, even after several days, `/study` first asks you to confirm or correct the saved notes and completes the missed `/wrap-up`. Dates use America/New_York. Running `/wrap-up` yourself closes the entry immediately after the reflection. Nothing runs in the background.
 
 Claude acts as a **tutor**: it gives hints and asks questions instead of handing over answers.
 Say **"just show me"** to switch it to pair-programming mode for the rest of the session.
@@ -100,7 +103,7 @@ exercises/<name>/       practice: stubbed Daml + failing tests + hints
 learning/               progress, journal, quiz cards, glossary, explain-backs, capstones
 templates/              what `make new` / `make exercise` copy
 scripts/                new-app, new-exercise, status, doctor, for-each-app
-.claude/skills/         /study, /wrap-up, /quiz, /exercise, /explain-review
+.claude/skills/         /study, /break, /wrap-up, /quiz, /exercise, /explain-review
 multi-package.yaml      lists every package, so `dpm build --all` and the IDE see them all
 ```
 
